@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fingerprint Guard</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    /* 内联样式确保立即加载 */
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ 指纹保护</h1>
+      <div class="status-toggle">
+        <label class="switch">
+          <input type="checkbox" id="mainToggle">
+          <span class="slider"></span>
+        </label>
+        <span id="statusText">已启用</span>
+      </div>
+    </header>
+
+    <div class="section">
+      <h2>WebRTC 保护</h2>
+      <div class="control-group">
+        <label class="switch-label">
+          <input type="checkbox" id="webrtcToggle" class="toggle">
+          <span>防止 IP 泄露</span>
+        </label>
+        <select id="webrtcPolicy" class="select">
+          <option value="disable_non_proxied_udp">禁用非代理 UDP（推荐）</option>
+          <option value="default">默认</option>
+          <option value="public_and_private_interfaces">仅公共接口</option>
+          <option value="public_interface_only">仅公共接口（严格）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>媒体设备保护</h2>
+      <div class="control-group">
+        <label class="switch-label">
+          <input type="checkbox" id="mediaToggle" class="toggle">
+          <span>阻止媒体设备访问</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>User-Agent 伪装</h2>
+      <div class="control-group">
+        <label class="switch-label">
+          <input type="checkbox" id="uaToggle" class="toggle">
+          <span>启用 User-Agent 切换</span>
+        </label>
+        <input type="text" id="uaInput" class="input" placeholder="留空使用默认 UA">
+        <p class="hint">自定义 User-Agent 字符串（留空使用浏览器默认）</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>页面注入</h2>
+      <div class="control-group">
+        <label class="switch-label">
+          <input type="checkbox" id="injectToggle" class="toggle">
+          <span>注入阻止脚本</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="testBtn" class="btn btn-secondary">测试 WebRTC</button>
+      <button id="optionsBtn" class="btn btn-primary">高级设置</button>
+    </div>
+  </div>
+
+  <script src="../lib/config.js"></script>
+  <script src="../lib/logger.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

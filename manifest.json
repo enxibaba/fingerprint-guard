@@ -1,0 +1,53 @@
+{
+    "manifest_version": 3,
+    "name": "Fingerprint Guard",
+    "version": "1.0.0",
+    "description": "防止 WebRTC IP 泄露、禁用媒体设备访问、增强浏览器指纹伪装",
+    "homepage_url": "https://github.com/fingerprint-guard",
+
+    "permissions": ["storage", "privacy", "scripting", "contextMenus", "declarativeNetRequestWithHostAccess"],
+
+    "host_permissions": ["<all_urls>"],
+
+    "background": {
+        "service_worker": "background.js"
+    },
+
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_icon": {
+            "16": "icons/16.png",
+            "32": "icons/32.png",
+            "48": "icons/48.png",
+            "128": "icons/128.png"
+        }
+    },
+
+    "icons": {
+        "16": "icons/16.png",
+        "32": "icons/32.png",
+        "48": "icons/48.png",
+        "128": "icons/128.png"
+    },
+
+    "options_ui": {
+        "page": "options/options.html",
+        "open_in_tab": true
+    },
+
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content/inject.js"],
+            "run_at": "document_start",
+            "all_frames": true
+        }
+    ],
+
+    "web_accessible_resources": [
+        {
+            "resources": ["lib/config.js", "lib/logger.js", "content/webrtc-blocker.js", "content/media-blocker.js", "content/ua-inject.js"],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}
